@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orel Dev - Votre site pro en 48h</title>
+    <meta name="description" content="Sites modernes, rapides et abordables en HTML/CSS + IA. Développement web professionnel par Orel Dev.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+     Intégration du CSS directement dans le HTML 
+    <style>
+        /* Reset and base styles */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          line-height: 1.6;
+          color: #e2e8f0;
+          background-color: #0b0d12;
+        }
+
+        /* Container */
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          background: rgba(11, 13, 18, 0.95);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          z-index: 1000;
+        }
+
+        .nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 2rem;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .nav-brand h1 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          /* Dégradé bleu vers blanc plus prononcé pour le logo */
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #60a5fa 60%, #ffffff 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .nav-menu {
+          display: flex;
+          list-style: none;
+          gap: 2rem;
+        }
+
+        .nav-link {
+          color: #e2e8f0;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+          /* Couleur de survol plus bleue */
+          color: #3b82f6;
+        }
+
+        /* Hero Section */
+        .hero {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          background: linear-gradient(135deg, #0b0d12 0%, #1a1d29 100%);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: radial-gradient(circle at 30% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 70% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+          text-align: center;
+          position: relative;
+          z-index: 1;
+        }
+
+        .hero-title {
+          font-size: clamp(2.5rem, 5vw, 4rem);
+          font-weight: 700;
+          margin-bottom: 1rem;
+          /* Dégradé bleu vers blanc plus visible pour le titre principal */
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 25%, #60a5fa 50%, #93c5fd 75%, #ffffff 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .hero-subtitle {
+          font-size: clamp(1.1rem, 2vw, 1.25rem);
+          color: #94a3b8;
+          margin-bottom: 2rem;
+          max-width: 600px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+          display: inline-block;
+          padding: 0.875rem 2rem;
+          border-radius: 50px;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 1rem;
+          transition: all 0.3s ease;
+          border: none;
+          cursor: pointer;
+        }
+
+        .btn-primary {
+          /* Dégradé bleu vers blanc plus marqué pour les boutons */
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #60a5fa 60%, #dbeafe 100%);
+          color: #1e40af;
+          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+          /* Dégradé encore plus intense au survol */
+          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 25%, #3b82f6 50%, #bfdbfe 100%);
+        }
+
+        .btn-outline {
+          background: transparent;
+          /* Bordure et texte plus bleus */
+          color: #3b82f6;
+          border: 2px solid #3b82f6;
+        }
+
+        .btn-outline:hover {
+          background: #3b82f6;
+          color: white;
+          transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+          padding: 5rem 0;
+        }
+
+        .section-title {
+          font-size: clamp(2rem, 4vw, 2.5rem);
+          font-weight: 700;
+          text-align: center;
+          margin-bottom: 3rem;
+          background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #e2e8f0 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        /* Services */
+        .services {
+          background: #0f1117;
+        }
+
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+        }
+
+        .service-card {
+          /* Fond avec dégradé subtil bleu vers transparent */
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+          padding: 2rem;
+          border-radius: 20px;
+          text-align: center;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+          transform: translateY(-5px);
+          /* Ombre avec dégradé bleu plus visible au survol */
+          box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+        }
+
+        .service-icon {
+          font-size: 3rem;
+          margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: #f1f5f9;
+        }
+
+        .service-card p {
+          color: #94a3b8;
+          line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+
+        .pricing-card {
+          /* Fond avec dégradé subtil pour les cartes de prix */
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(255, 255, 255, 0.05) 100%);
+          padding: 2.5rem 2rem;
+          border-radius: 20px;
+          text-align: center;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          position: relative;
+          transition: transform 0.3s ease;
+        }
+
+        .pricing-card h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: #f1f5f9;
+        }
+
+        .price {
+          font-size: 3rem;
+          font-weight: 700;
+          /* Prix avec dégradé bleu vers blanc */
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          margin-bottom: 2rem;
+        }
+
+        .features {
+          list-style: none;
+          margin-bottom: 2rem;
+        }
+
+        .features li {
+          padding: 0.5rem 0;
+          color: #94a3b8;
+          position: relative;
+          padding-left: 1.5rem;
+        }
+
+        .features li::before {
+          content: "✓";
+          position: absolute;
+          left: 0;
+          /* Coches bleues */
+          color: #3b82f6;
+          font-weight: bold;
+        }
+
+        /* Contact */
+        .contact {
+          background: #0f1117;
+        }
+
+        .contact-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: start;
+        }
+
+        .contact-info h3 {
+          font-size: 1.5rem;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          color: #f1f5f9;
+        }
+
+        .contact-info p {
+          color: #94a3b8;
+          line-height: 1.6;
+          margin-bottom: 2rem;
+        }
+
+        .contact-details {
+          margin-top: 2rem;
+        }
+
+        .contact-item {
+          margin-bottom: 1rem;
+          color: #e2e8f0;
+          font-size: 1rem;
+        }
+
+        .contact-item strong {
+          color: #f1f5f9;
+          margin-right: 0.5rem;
+        }
+
+        .contact-item a {
+          /* Liens de contact en bleu */
+          color: #3b82f6;
+          text-decoration: none;
+          transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+          color: #2563eb;
+          text-decoration: underline;
+        }
+
+        .contact-form {
+          /* Fond avec dégradé pour le formulaire */
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+          padding: 2rem;
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+          display: block;
+          margin-bottom: 0.5rem;
+          color: #f1f5f9;
+          font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          width: 100%;
+          padding: 0.875rem;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.05);
+          color: #e2e8f0;
+          font-family: inherit;
+          transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+          outline: none;
+          /* Bordure de focus bleue */
+          border-color: #3b82f6;
+        }
+
+        .form-group textarea {
+          resize: vertical;
+          min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+          background: #0b0d12;
+          padding: 2rem 0;
+          text-align: center;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+          color: #64748b;
+        }
+
+        /* Pricing Details - Design moderne et moins stacké */
+        .pricing-details {
+          display: none;
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+          border: 2px solid #3b82f6;
+          border-radius: 20px;
+          padding: 3rem;
+          margin-top: 3rem;
+          position: relative;
+          animation: slideDown 0.5s ease-in-out;
+          box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .pricing-details.active {
+          display: block;
+        }
+
+        /* Nouveau design pour l'en-tête des détails */
+        .details-header {
+          text-align: center;
+          margin-bottom: 3rem;
+          padding-bottom: 2rem;
+          border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .details-header h3 {
+          font-size: 2rem;
+          font-weight: 700;
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          margin-bottom: 0.5rem;
+        }
+
+        .price-large {
+          font-size: 3.5rem;
+          font-weight: 800;
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #60a5fa 60%, #ffffff 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          margin-bottom: 1rem;
+        }
+
+        /* Grille moderne pour organiser le contenu */
+        .details-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+          margin-bottom: 3rem;
+        }
+
+        .details-section {
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+          padding: 2rem;
+          border-radius: 15px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          transition: transform 0.3s ease;
+        }
+
+        .details-section:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        .details-section h4 {
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #60a5fa;
+          margin-bottom: 1.5rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .details-section h4::before {
+          content: "✨";
+          font-size: 1.2rem;
+        }
+
+        /* Style moderne pour les listes */
+        .details-section ul {
+          list-style: none;
+          padding: 0;
+        }
+
+        .details-section li {
+          padding: 0.75rem 0;
+          color: #e2e8f0;
+          position: relative;
+          padding-left: 2rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          transition: all 0.3s ease;
+        }
+
+        .details-section li:last-child {
+          border-bottom: none;
+        }
+
+        .details-section li::before {
+          content: "→";
+          position: absolute;
+          left: 0;
+          color: #3b82f6;
+          font-weight: bold;
+          font-size: 1.2rem;
+          transition: transform 0.3s ease;
+        }
+
+        .details-section li:hover {
+          color: #60a5fa;
+          padding-left: 2.5rem;
+        }
+
+        .details-section li:hover::before {
+          transform: translateX(5px);
+        }
+
+        /* Section CTA redesignée */
+        .cta-section {
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(147, 197, 253, 0.1) 100%);
+          padding: 2.5rem;
+          border-radius: 20px;
+          text-align: center;
+          border: 1px solid rgba(59, 130, 246, 0.3);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .cta-section::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+          animation: rotate 20s linear infinite;
+          z-index: 0;
+        }
+
+        .cta-section > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        .cta-section h4 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #f1f5f9;
+          margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+          color: #cbd5e1;
+          font-size: 1.1rem;
+          margin-bottom: 2rem;
+          line-height: 1.6;
+        }
+
+        @keyframes rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        /* Style moderne pour le bouton Fermer */
+        .close-details {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #60a5fa 60%, #dbeafe 100%);
+          color: #1e40af;
+          border: none;
+          border-radius: 50px;
+          padding: 0.5rem 1rem;
+          font-weight: 600;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+          z-index: 10;
+          min-width: 80px;
+          min-height: 36px;
+        }
+
+        .close-details:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 25%, #3b82f6 50%, #bfdbfe 100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .nav {
+            padding: 1rem;
+          }
+
+          .nav-menu {
+            gap: 1rem;
+          }
+
+          .nav-link {
+            font-size: 0.9rem;
+          }
+
+          .hero {
+            padding: 2rem 0;
+          }
+
+          section {
+            padding: 3rem 0;
+          }
+
+          .services-grid,
+          .pricing-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .contact-content {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+          }
+
+          .container {
+            padding: 0 1rem;
+          }
+
+          .details-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .nav-menu {
+            gap: 0.5rem;
+          }
+
+          .nav-link {
+            font-size: 0.8rem;
+          }
+
+          .service-card,
+          .pricing-card,
+          .contact-form {
+            padding: 1.5rem;
+          }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>Orel Dev</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#tarifs" class="nav-link">Tarifs</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Votre site pro en 48h</h1>
+                <p class="hero-subtitle">Sites modernes, rapides et abordables en HTML/CSS + IA</p>
+                <a href="#contact" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Mes Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Site vitrine rapide</h3>
+                    <p>Création de sites vitrines modernes et responsives en HTML/CSS pur, optimisés pour les performances et le référencement.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Automatisations IA</h3>
+                    <p>Intégration d'outils d'intelligence artificielle pour automatiser vos processus et améliorer l'expérience utilisateur.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Outils personnalisés</h3>
+                    <p>Développement d'applications web sur mesure adaptées à vos besoins spécifiques et à votre secteur d'activité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Tarifs</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Essentiel</h3>
+                    <div class="price">99€</div>
+                    <ul class="features">
+                        <li>Site vitrine 1-3 pages</li>
+                        <li>Design responsive</li>
+                        <li>Optimisation SEO de base</li>
+                        <li>Formulaire de contact</li>
+                        <li>Livraison en 48h</li>
+                    </ul>
+                    <button onclick="showDetails('essentiel')" class="btn btn-outline">Choisir</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Pro</h3>
+                    <div style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">La plus avantageuse</div>
+                    <div class="price">199€</div>
+                    <ul class="features">
+                        <li>Site vitrine 4-8 pages</li>
+                        <li>Design premium personnalisé</li>
+                        <li>Optimisation SEO avancée</li>
+                        <li>Intégrations IA</li>
+                        <li>Analytics et suivi</li>
+                        <li>Support 30 jours</li>
+                    </ul>
+                    <button onclick="showDetails('pro')" class="btn btn-primary">Choisir</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Sur-mesure</h3>
+                    <div class="price">Sur devis</div>
+                    <ul class="features">
+                        <li>Application web complète</li>
+                        <li>Fonctionnalités avancées</li>
+                        <li>Base de données</li>
+                        <li>Authentification utilisateur</li>
+                        <li>API personnalisées</li>
+                        <li>Support illimité</li>
+                    </ul>
+                    <button onclick="showDetails('sur-mesure')" class="btn btn-outline">Discuter</button>
+                </div>
+            </div>
+
+            <!-- Pricing Details -->
+            <div id="details-essentiel" class="pricing-details">
+                <button class="close-details" onclick="hideDetails()">Fermer</button>
+                
+                <!-- Nouveau design avec en-tête moderne -->
+                <div class="details-header">
+                    <h3>Offre Essentiel</h3>
+                    <div class="price-large">99€</div>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="details-section">
+                        <h4>Ce qui est inclus</h4>
+                        <ul>
+                            <li>Site vitrine 1 à 3 pages</li>
+                            <li>Design responsive (mobile/desktop)</li>
+                            <li>Optimisation SEO de base</li>
+                            <li>Formulaire de contact fonctionnel</li>
+                            <li>Hébergement conseils inclus</li>
+                            <li>Livraison garantie en 48h</li>
+                        </ul>
+                    </div>
+                    <div class="details-section">
+                        <h4>Parfait pour</h4>
+                        <ul>
+                            <li>Artisans et petites entreprises</li>
+                            <li>Freelances et consultants</li>
+                            <li>Présentation de services simples</li>
+                            <li>Budget serré mais qualité pro</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h4>Prêt à commencer ?</h4>
+                    <p>Contactez-moi pour discuter de votre projet et lancer votre site en 48h !</p>
+                    <a href="#contact" class="btn btn-primary">Demander un devis</a>
+                </div>
+            </div>
+
+            <div id="details-pro" class="pricing-details">
+                <button class="close-details" onclick="hideDetails()">Fermer</button>
+                
+                <!-- Nouveau design avec en-tête moderne -->
+                <div class="details-header">
+                    <h3>Offre Pro</h3>
+                    <div style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">La plus avantageuse</div>
+                    <div class="price-large">199€</div>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="details-section">
+                        <h4>Ce qui est inclus</h4>
+                        <ul>
+                            <li>Site vitrine 4 à 8 pages</li>
+                            <li>Design premium personnalisé</li>
+                            <li>Optimisation SEO avancée</li>
+                            <li>Intégrations IA (chatbot, etc.)</li>
+                            <li>Google Analytics configuré</li>
+                            <li>Support technique 30 jours</li>
+                            <li>Formation à la gestion du site</li>
+                        </ul>
+                    </div>
+                    <div class="details-section">
+                        <h4>Fonctionnalités avancées</h4>
+                        <ul>
+                            <li>Animations et interactions</li>
+                            <li>Galerie photos optimisée</li>
+                            <li>Blog intégré (optionnel)</li>
+                            <li>Réservation en ligne</li>
+                            <li>Intégration réseaux sociaux</li>
+                            <li>Certificat SSL inclus</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h4>Offre complète et professionnelle</h4>
+                    <p>Idéale pour les entreprises qui veulent un site professionnel complet avec des fonctionnalités avancées.</p>
+                    <a href="#contact" class="btn btn-primary">Commander maintenant</a>
+                </div>
+            </div>
+
+            <div id="details-sur-mesure" class="pricing-details">
+                <button class="close-details" onclick="hideDetails()">Fermer</button>
+                
+                <!-- Nouveau design avec en-tête moderne -->
+                <div class="details-header">
+                    <h3>Offre Sur-mesure</h3>
+                    <div class="price-large">Sur devis</div>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="details-section">
+                        <h4>Applications complètes</h4>
+                        <ul>
+                            <li>Développement web complet</li>
+                            <li>Base de données personnalisée</li>
+                            <li>Authentification utilisateur</li>
+                            <li>Panel d'administration</li>
+                            <li>API REST personnalisées</li>
+                            <li>Intégrations tierces</li>
+                        </ul>
+                    </div>
+                    <div class="details-section">
+                        <h4>Exemples de projets</h4>
+                        <ul>
+                            <li>Plateforme e-commerce</li>
+                            <li>Système de réservation</li>
+                            <li>Application de gestion</li>
+                            <li>Portail client personnalisé</li>
+                            <li>Marketplace spécialisée</li>
+                            <li>Outil métier spécifique</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h4>Projet complexe en tête ?</h4>
+                    <p>Discutons de vos besoins spécifiques pour établir un devis personnalisé et un planning adapté.</p>
+                    <a href="#contact" class="btn btn-primary">Discuter du projet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Parlons de votre projet</h3>
+                    <p>Prêt à créer votre site web professionnel ? Contactez-moi pour discuter de vos besoins et obtenir un devis personnalisé.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <strong>Nom :</strong> Orel Wilhem
+                        </div>
+                        <div class="contact-item">
+                            <strong>Téléphone :</strong> <a href="tel:0760389873">07 60 38 98 73</a>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email :</strong> <a href="mailto:oreldevfr@gmail.com">oreldevfr@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" action="https://formspree.io/f/xovnpvww" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Orel Dev. Tous droits réservés. Site créé par Orel Wilhem.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript pour l'année dynamique -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Fonctions pour afficher/masquer les détails des tarifs
+        function showDetails(offer) {
+            console.log("[v0] Affichage des détails pour:", offer);
+            
+            // Masquer tous les détails
+            hideDetails();
+            
+            // Afficher les détails de l'offre sélectionnée
+            const detailsElement = document.getElementById('details-' + offer);
+            console.log("[v0] Élément trouvé:", detailsElement);
+            
+            if (detailsElement) {
+                detailsElement.classList.add('active');
+                setTimeout(() => {
+                    detailsElement.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }, 100);
+                console.log("[v0] Détails affichés et scroll effectué");
+            }
+        }
+
+        function hideDetails() {
+            const allDetails = document.querySelectorAll('.pricing-details');
+            allDetails.forEach(detail => {
+                detail.classList.remove('active');
+            });
+            console.log("[v0] Tous les détails masqués");
+        }
+    </script>
+</body>
+</html>
